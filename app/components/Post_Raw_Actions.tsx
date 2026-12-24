@@ -135,10 +135,8 @@ export function PostRowActions({ post }: { post: DashboardPost }) {
                         }
                     }}
                 >
-                    <DialogTrigger asChild>
-                        <Button type="button" variant="secondary" size="sm">
-                            Modifier
-                        </Button>
+                    <DialogTrigger render={<Button type="button" variant="secondary" size="sm" />} >
+                        Modifier
                     </DialogTrigger>
                     <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-xl">
                         <DialogHeader>
@@ -261,6 +259,6 @@ export function PostRowActions({ post }: { post: DashboardPost }) {
                     Supprimer
                 </Button>
             </div>
-        </div>
+        </div >
     )
 }

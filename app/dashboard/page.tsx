@@ -1,6 +1,6 @@
 import { redirect } from 'next/navigation'
 import { createClient } from '../../lib/supabase/server'
-import { SignOutButton } from '../components/sign-out-button'
+import { SignOutButton } from '../components/Sign_Out_Button'
 import { PostForm } from '../components/Post_Form'
 import { DashboardPost, PostRowActions } from '../components/Post_Raw_Actions'
 

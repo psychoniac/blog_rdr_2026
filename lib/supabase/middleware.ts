@@ -1,3 +1,4 @@
+// lib/supabase/middleware.ts
 import { createServerClient } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
 
@@ -29,22 +30,21 @@ export async function updateSession(request: NextRequest) {
     }
   )
 
-  // Important : ne pas utiliser getSession() ici pour la sécurité côté serveur
   const {
     data: { user },
   } = await supabase.auth.getUser()
 
   const { pathname, search } = request.nextUrl
+  const isProtectedRoute =
+    pathname.startsWith('/dashboard') || pathname.startsWith('/blog')
 
-  // Redirige vers /login si l'utilisateur tente d'accéder à /dashboard sans session valide
-  if (!user && pathname.startsWith('/dashboard')) {
+  if (!user && isProtectedRoute) {
     const loginUrl = request.nextUrl.clone()
     loginUrl.pathname = '/login'
     loginUrl.searchParams.set('next', `${pathname}${search}`)
     return NextResponse.redirect(loginUrl)
   }
 
-  // Optionnel : évite de repasser sur /login si déjà connecté
   if (user && pathname === '/login') {
     const nextPath = request.nextUrl.searchParams.get('next')
     const safeNext =
