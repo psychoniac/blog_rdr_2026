@@ -1,43 +1,53 @@
-import { Button } from "@/app/components/ui/button"
+// app/components/Footer.tsx
+'use client'
+
+import { Button } from '../components/ui/button'
 import {
     Dialog,
-    DialogClose,
+    DialogContent,
     DialogDescription,
     DialogFooter,
     DialogHeader,
     DialogTitle,
     DialogTrigger,
-} from "@/app/components/ui/dialog"
+} from '../components/ui/dialog'
 
-export function DialogStickyFooter() {
+function DialogStickyFooter() {
     return (
-        <DialogTrigger>
-            <Button variant="outline">Sticky Footer</Button>
-            <Dialog>
+        <Dialog>
+            <DialogTrigger render={<Button variant="outline" size="sm" />}>
+                Mentions légales
+            </DialogTrigger>
+
+            <DialogContent className="sm:max-w-lg">
                 <DialogHeader>
-                    <DialogTitle>Sticky Footer</DialogTitle>
+                    <DialogTitle>Mentions légales</DialogTitle>
                     <DialogDescription>
-                        This dialog has a sticky footer that stays visible while the content
-                        scrolls.
+                        Informations éditoriales du blog.
                     </DialogDescription>
                 </DialogHeader>
-                <div className="-mx-4 no-scrollbar max-h-[50vh] overflow-y-auto px-4">
-                    {Array.from({ length: 10 }).map((_, index) => (
-                        <p key={index} className="mb-4 leading-normal">
-                            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do
-                            eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut
-                            enim ad minim veniam, quis nostrud exercitation ullamco laboris
-                            nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in
-                            reprehenderit in voluptate velit esse cillum dolore eu fugiat
-                            nulla pariatur. Excepteur sint occaecat cupidatat non proident,
-                            sunt in culpa qui officia deserunt mollit anim id est laborum.
-                        </p>
-                    ))}
+
+                <div className="space-y-3 text-sm text-muted-foreground">
+                    <p>Blog de Psychoniac — propulsé par Next.js et Supabase.</p>
                 </div>
+
                 <DialogFooter>
-                    <DialogClose>Close</DialogClose>
+                    <Button type="button" variant="secondary">
+                        Fermer
+                    </Button>
                 </DialogFooter>
-            </Dialog>
-        </DialogTrigger>
+            </DialogContent>
+        </Dialog>
+    )
+}
+
+export function Footer() {
+    return (
+        <footer className="border-t bg-background">
+            <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4 text-sm text-muted-foreground">
+                <span>Blog de Psychoniac</span>
+                <DialogStickyFooter />
+            </div>
+        </footer>
     )
 }

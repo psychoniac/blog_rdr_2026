@@ -3,6 +3,7 @@ import { createClient } from '@/lib/supabase/server'
 import { Button } from '../components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '../components/ui/card'
 
+
 export default async function AboutPage() {
     const supabase = await createClient()
     const {
@@ -15,7 +16,6 @@ export default async function AboutPage() {
                 <p className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
                     À propos
                 </p>
-                <h1 className="text-3xl font-semibold tracking-tight">Blog de Psychoniac</h1>
                 <p className="text-sm text-muted-foreground sm:text-base">
                     Espace éditorial construit avec Next.js (App Router), shadcn/ui et Supabase.
                 </p>
@@ -51,15 +51,15 @@ export default async function AboutPage() {
             <div className="flex flex-wrap items-center gap-3">
                 {user ? (
                     <>
-                        <Button render={<Link href="/blog" />}>Accéder aux articles</Button>
-                        <Button render={<Link href="/dashboard" />} variant="outline">
+                        <Button nativeButton={false} render={<Link href="/blog" />}>Accéder aux articles</Button>
+                        <Button nativeButton={false} render={<Link href="/dashboard" />} variant="outline">
                             Ouvrir le dashboard
                         </Button>
                     </>
                 ) : (
                     <>
-                        <Button render={<Link href="/login" />}>Connexion / Inscription</Button>
-                        <Button render={<Link href="/" />} variant="outline">
+                        <Button nativeButton={false} render={<Link href="/login" />}>Connexion / Inscription</Button>
+                        <Button nativeButton={false} render={<Link href="/" />} variant="outline">
                             Retour à l&apos;accueil
                         </Button>
                     </>

@@ -1,7 +1,9 @@
+// components/site-header.tsx
 import Link from 'next/link'
 import { createClient } from '@/lib/supabase/server'
 import { Button } from '../components/ui/button'
 import { SignOutButton } from '../components/Sign_Out_Button'
+import { ThemeToggle } from '../components/Theme_Toggle'
 
 export async function SiteHeader() {
     const supabase = await createClient()
@@ -16,7 +18,7 @@ export async function SiteHeader() {
                     Blog de Psychoniac
                 </Link>
 
-                <nav aria-label="Navigation principale" className="flex items-center gap-4 text-sm">
+                <nav aria-label="Navigation principale" className="flex items-center gap-3 text-sm">
                     {!user ? (
                         <>
                             <Link
@@ -25,7 +27,7 @@ export async function SiteHeader() {
                             >
                                 À propos
                             </Link>
-                            <Button render={<Link href="/login" />} size="sm">
+                            <Button render={<Link href="/login" />} nativeButton={false} size="sm">
                                 Connexion / Inscription
                             </Button>
                         </>
@@ -52,6 +54,8 @@ export async function SiteHeader() {
                             <SignOutButton />
                         </>
                     )}
+
+                    <ThemeToggle />
                 </nav>
             </div>
         </header>
